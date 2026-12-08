@@ -1,0 +1,18 @@
+name: "Copilot Code Review Setup"
+
+# Guarantees Copilot code review always has a runner (standard GitHub-hosted),
+# so the agentic review doesn't time out waiting for one.
+# Docs: https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-runners
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-code-review.yml
+
+jobs:
+  # The job MUST be called `copilot-setup-steps` or Copilot will not pick it up.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
